@@ -54,6 +54,15 @@ cloudfw schema list
 cloudfw schema status
 cloudfw schema pull --dir ./cloudfw-schemas
 
+# Feedback & Feature Requests (human or AI agent — separate from telemetry)
+cloudfw feature-request --reporter ai_agent --priority high \
+  --title "Add WebSerial baudrate detection" \
+  --description "Auto-detect baudrate when connecting to STM32 UART consoles."
+cloudfw feedback submit --type bug --component cli \
+  --title "Timeout on slow HIL ping" --description "Ping times out after 5s on remote bench."
+cloudfw feedback list
+cloudfw feedback get <feedback-id>
+
 # Self-update (checks yca/cloudfw-cli releases & verifies SHA-256)
 cloudfw update --check
 cloudfw update
