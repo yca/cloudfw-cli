@@ -53,7 +53,13 @@ cloudfw device delete <device-id>
 cloudfw schema list
 cloudfw schema status
 cloudfw schema pull --dir ./cloudfw-schemas
+
+# Self-update (checks yca/cloudfw-cli releases & verifies SHA-256)
+cloudfw update --check
+cloudfw update
 ```
+
+> **Update notice:** `cloudfw` checks for new releases at most once every 24 hours and prints a notice on `stderr` when an upgrade is available. It is automatically suppressed when using `--json` or when `CLOUDFW_NO_UPDATE_CHECK=1` is set.
 
 ## AI Agent Usage
 
