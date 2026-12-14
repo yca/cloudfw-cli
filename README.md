@@ -70,6 +70,26 @@ cloudfw update
 
 > **Update notice:** `cloudfw` checks for new releases at most once every 24 hours and prints a notice on `stderr` when an upgrade is available. It is automatically suppressed when using `--json` or when `CLOUDFW_NO_UPDATE_CHECK=1` is set.
 
+## Uninstall Completely
+
+Removes the binary, saved config (`config.json`), update cache (`update-check.json`), and default cached schemas:
+
+- **Linux:**
+  ```bash
+  rm -f "$(command -v cloudfw || echo "${HOME}/.local/bin/cloudfw")"
+  rm -rf "${HOME}/.config/cloudfw"
+  ```
+- **macOS:**
+  ```bash
+  rm -f "$(command -v cloudfw || echo "${HOME}/.local/bin/cloudfw")"
+  rm -rf "${HOME}/Library/Application Support/cloudfw"
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Remove-Item -Force (Get-Command cloudfw.exe).Source, "$((Get-Command cloudfw.exe).Source).old" -ErrorAction SilentlyContinue
+  Remove-Item -Recurse -Force "$env:APPDATA\cloudfw" -ErrorAction SilentlyContinue
+  ```
+
 ## AI Agent Usage
 
 Pass `--json` on any command for deterministic, machine-readable JSON output on `stdout` (with non-zero exit codes and plain errors on `stderr`):
