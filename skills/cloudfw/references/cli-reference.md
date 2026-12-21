@@ -15,7 +15,7 @@ All commands support global flags:
 | `cloudfw config set` | Persist `--url`, `--token`, `--email` | `--url`, `--token`, `--email` |
 | `cloudfw config show` | Show active config (token masked) | `--json` |
 | `cloudfw artifact list` | List private artifacts | `--product`, `--mcu` |
-| `cloudfw artifact push` | Upload firmware binary | `--file`, `--product`, `--mcu`, `--version`, `--notes` |
+| `cloudfw artifact push` | Upload firmware binary or `.tar.gz` analysis bundle (`.tar.gz`/`.tgz` auto-detected as `tar_gz` and unpacked by `binary-analyzer`) | `--file`, `--product`, `--mcu`, `--version`, `--notes` |
 | `cloudfw artifact get <id>` | Get artifact metadata JSON | — |
 | `cloudfw artifact fetch <id>` | Download & verify SHA-256 | `--out <path>` |
 | `cloudfw artifact delete <id>` | Delete artifact | — |

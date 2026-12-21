@@ -1,18 +1,26 @@
 # End-to-End Agent Workflows
 
-## 1. Build, Publish, Flash & Verify Logs
+## 1. Build, Publish (`.tar.gz` Bundle for Static Analysis), Flash & Verify Logs
 ```bash
 # 1. Check board flashing & memory constraints
 cloudfw --json builtin get waveshare-esp32-s3-touch-lcd-2.1
 
-# 2. Publish compiled binary and capture artifact ID
+# 2. Package ESP-IDF build outputs into a .tar.gz bundle for full Static Binary Analysis
+#    (flat or nested paths work; bootloader/partition_table dirs are skipped automatically;
+#     include any *.su / *.callgraph files for worst-case stack usage WCSU)
+tar -czf ./touch-ui-0.4.0.tar.gz \
+  build/touch-ui.elf build/touch-ui.map build/touch-ui.bin \
+  sdkconfig partitions.csv
+
+# 3. Publish bundle (format is auto-inferred as "tar_gz"; triggers background binary-analyzer)
 ART_ID=$(cloudfw --json artifact push \
-  --file ./build/app.bin \
+  --file ./touch-ui-0.4.0.tar.gz \
   --product touch-ui \
   --mcu esp32s3 \
-  --version 0.4.0 | jq -r '.id')
+  --version 0.4.0 \
+  --notes "Full ESP-IDF build bundle" | jq -r '.id')
 
-# 3. Flash target device and extract boot logs
+# 4. Flash target device and extract boot logs
 cloudfw --json device flash --artifact "$ART_ID" "$DEVICE_ID"
 cloudfw --json device op "$DEVICE_ID" logs
 ```

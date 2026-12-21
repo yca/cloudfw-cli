@@ -40,13 +40,29 @@ export CLOUDFW_NO_UPDATE_CHECK=1
 
 ### Publish & Fetch Firmware Artifacts
 ```bash
-# Upload a compiled firmware binary (no GitHub account required)
+# Upload a single compiled firmware binary (no GitHub account required)
 cloudfw --json artifact push \
   --file ./build/firmware.bin \
   --product sensor-node \
   --mcu esp32s3 \
   --version 0.1.0 \
   --notes "Built from commit abc1234"
+
+# RECOMMENDED for full Static Binary Analysis (ESP-IDF / FreeRTOS):
+# Package .elf, .map, .bin, sdkconfig, partitions.csv (and optional *.su stack-usage files)
+# into a .tar.gz bundle (flat or nested directories are both auto-discovered).
+# The registry auto-detects format="tar_gz" from the .tar.gz / .tgz extension and
+# triggers background static analysis (structural, footprint, WCSU stack, security, SBOM/CBOM).
+tar -czf ./firmware-bundle.tar.gz \
+  build/app.elf build/app.map build/app.bin \
+  sdkconfig partitions.csv
+
+cloudfw --json artifact push \
+  --file ./firmware-bundle.tar.gz \
+  --product sensor-node \
+  --mcu esp32s3 \
+  --version 0.1.0 \
+  --notes "ESP-IDF full analysis bundle"
 
 # List your private artifacts (optionally filter by --product or --mcu)
 cloudfw --json artifact list --mcu esp32s3
