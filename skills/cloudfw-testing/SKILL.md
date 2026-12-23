@@ -42,6 +42,12 @@ Rules enforced by `POST /api/studio/v1/qa/cases`:
 * DUT (from `~/.config/cloudfw/devices.yaml`): `{{DEVICE_ID}}`, `{{BOARD_SLUG}}`, `{{ADDRESS}}` / `{{BOARD_TCP}}`, `{{SERIAL_PORT}}` / `{{BOARD_SERIAL}}`
 * Golden Image (when `requires.golden_image` is set): `{{GOLDEN_BIN}}`, `{{GOLDEN_DIR}}`, `{{FLASH_OFFSET}}`, `{{FLASH_ARGS}}`
 
+### DUT Matching (`board_slug` & `capabilities`)
+* `requires.board_slug` matches the DUT's `template_slug` (run `cloudfw builtin list` for valid slugs; omit for board-agnostic tests).
+* `requires.capabilities` uses case-insensitive subset matching against the DUT's `capabilities` in `~/.config/cloudfw/devices.yaml`—every listed capability must be present or the test records `SKIP`.
+* Standard capabilities: `serial_uart`, `flash`, `eboards_tcp`, `ota_http`, `jtag_swd`, `display_touch`, `power_cycle`.
+* Register DUT capabilities via `cloudfw local add --capabilities ota_http,display_touch ...` (auto-adds `eboards_tcp` for `--address` and `serial_uart,flash` for USB serial).
+
 ### Example HIL Test Case (`my-esp32s3-ota-check.json`)
 
 ```json
