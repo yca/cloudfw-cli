@@ -95,6 +95,28 @@ cloudfw --json device op <device-id> ota_update --artifact <artifact-id>
 cloudfw --json device op <device-id> debug_attach
 ```
 
+### Telemetry & Background Service (`systemd`)
+```bash
+# 1. Create starter ~/.config/cloudfw/devices.yaml & probe a board
+cloudfw --json telemetry init
+cloudfw --json telemetry probe --address 192.168.1.103:5555 --query all
+
+# 2. One-shot or foreground telemetry collection (offline spool in ~/.config/cloudfw/telemetry-spool)
+cloudfw --json telemetry collect --once
+cloudfw --json telemetry flush
+
+# 3. Install & manage Linux user systemd service (cloudfw-agent.service)
+cloudfw --json telemetry service install           # telemetry + WSS control channel
+cloudfw --json telemetry service install --no-ws   # telemetry-only background mode
+cloudfw --json telemetry service status            # also: start, stop, restart, uninstall
+cloudfw --json agent status                        # inspect running daemon lock & devices
+
+# Equivalent native systemd commands (user service by default):
+systemctl --user status cloudfw-agent.service
+journalctl --user -u cloudfw-agent.service -f
+```
+*(Pass `--system` to `cloudfw service install` for `/etc/systemd/system/cloudfw-agent.service`; it preserves the invoking user's `HOME` and `CLOUDFW_CONFIG` automatically.)*
+
 ### Sync Public Protobuf Schemas
 ```bash
 # Check if local schemas are up to date via top-level SchemaManifest

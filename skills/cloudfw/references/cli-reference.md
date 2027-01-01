@@ -29,6 +29,14 @@ All commands support global flags:
 | `cloudfw device flash <id>` | Flash artifact onto device | `--artifact <id>`, `--version <ver>` |
 | `cloudfw device op <id> <action>` | Run any op (`ping`, `info`, `reset`, `flash`, `ota_update`, `debug_attach`, `logs`, `serial_monitor`, `display_test`) | `--artifact <id>` |
 | `cloudfw device delete <id>` | Delete device | — |
+| `cloudfw telemetry init` | Generate starter `devices.yaml` | `--out <path>`, `--json` |
+| `cloudfw telemetry probe` | One-shot `eboards.telemetry` TCP probe | `--address <ip:port>`, `--device-id`, `--query`, `--json` |
+| `cloudfw telemetry collect` | Foreground collector with offline spool | `--config`, `--cache-dir`, `--once`, `--json` |
+| `cloudfw telemetry flush` | Flush offline spooled telemetry to cloud | `--cache-dir`, `--json` |
+| `cloudfw telemetry service <action>` | Manage `cloudfw-agent.service` (`install\|status\|start\|stop\|restart\|uninstall`) | `--config`, `--no-ws`, `--no-telemetry`, `--no-start`, `--system`, `--json` |
+| `cloudfw agent` | Run foreground daemon (telemetry + WSS) | `--config`, `--cache-dir`, `--agent-id`, `--no-ws`, `--no-telemetry` |
+| `cloudfw agent status` | Inspect local daemon lock & managed devices | `--json` |
+| `cloudfw service <action>` | Manage Linux systemd `cloudfw-agent.service` (alias of `telemetry service`) | `--config`, `--cache-dir`, `--agent-id`, `--no-ws`, `--no-telemetry`, `--no-start`, `--system`, `--user`, `--auth-config`, `--json` |
 | `cloudfw schema list` | List public Protobuf schemas | `--json` |
 | `cloudfw schema status` | Check local schemas vs remote manifest | `--dir <path>` |
 | `cloudfw schema pull` | Download/update public `.proto` files | `--dir <path>`, `--force` |

@@ -45,3 +45,23 @@ FB_ID=$(cloudfw --json feature-request \
 # Check later whether it is planned or shipped
 cloudfw --json feedback get "$FB_ID"
 ```
+
+## 4. Background Telemetry Service (Linux `systemd`)
+```bash
+# 1. Configure ~/.config/cloudfw/devices.yaml and verify board reachability
+cloudfw --json telemetry init
+cloudfw --json telemetry probe --address 192.168.1.103:5555 --query all
+
+# 2. Install & start user systemd unit (~/.config/systemd/user/cloudfw-agent.service)
+#    Use --no-ws for telemetry-only mode without the outbound WebSocket channel
+cloudfw --json telemetry service install --no-ws
+
+# 3. Verify service & daemon status (or inspect via systemctl / journalctl)
+cloudfw --json telemetry service status
+cloudfw --json agent status
+systemctl --user status cloudfw-agent.service
+journalctl --user -u cloudfw-agent.service -n 50 --no-pager
+
+# 4. Flush any offline-cached batches manually if needed
+cloudfw --json telemetry flush
+```
